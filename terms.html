@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResourceSmash - Terms and Conditions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #1c2128;
+      --bg-hero: #0a0c10;
+      --glass-bg: rgba(22, 27, 34, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --card-bg: rgba(30, 37, 46, 0.8);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-primary: #ffffff;
+      --text-secondary: #a5b4c7;
+      --text-muted: #8b9bb3;
+      --blue-primary: #1f7cff;
+      --blue-secondary: #3b8bff;
+      --blue-accent: #70b3ff;
+      --gray-accent: #9bb0c7;
+      --gradient-1: linear-gradient(135deg, #1f7cff 0%, #3b8bff 100%);
+      --gradient-2: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+      --gradient-3: linear-gradient(135deg, rgba(31, 124, 255, 0.4) 0%, rgba(59, 139, 255, 0.4) 100%);
+      --gradient-4: linear-gradient(135deg, rgba(112, 179, 255, 0.15) 0%, rgba(155, 176, 199, 0.15) 100%);
+      --shadow-primary: 0 16px 32px rgba(0, 0, 0, 0.4);
+      --shadow-secondary: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      background: var(--bg-primary);
+      background-image: 
+        radial-gradient(circle at 25% 25%, rgba(31, 124, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(59, 139, 255, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(112, 179, 255, 0.08) 0%, transparent 50%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Centered Glassmorphic Navbar */
+    header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      width: 95%;
+      max-width: 1400px;
+      min-width: 800px;
+      box-shadow: 0 8px 32px rgba(31, 124, 255, 0.15);
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(31, 124, 255, 0.08) 0%, 
+        rgba(59, 139, 255, 0.06) 50%, 
+        rgba(112, 179, 255, 0.08) 100%);
+      border-radius: 24px;
+      z-index: -1;
+    }
+    
+    .scrolled {
+      background: rgba(22, 27, 34, 0.95);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow: var(--shadow-secondary);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    
+    .logo i {
+      font-size: 1.6rem;
+      color: var(--blue-accent);
+      margin-right: 0.5rem;
+      text-shadow: 0 0 10px rgba(112, 179, 255, 0.5);
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, var(--blue-accent) 0%, var(--gray-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+      text-shadow: 0 0 20px rgba(112, 179, 255, 0.3);
+    }
+    
+    nav {
+      display: flex;
+      align-items: center;
+      z-index: 2;
+      gap: 2rem;
+    }
+    
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    
+    nav a:hover {
+      color: var(--text-primary);
+      background: rgba(112, 179, 255, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(112, 179, 255, 0.2);
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-1);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px rgba(31, 124, 255, 0.6);
+    }
+    
+    nav a:hover::after {
+      width: 80%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+    
+    /* Terms Content */
+    .terms-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10rem 2rem 4rem;
+    }
+    
+    .terms-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    
+    .terms-header h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--blue-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .last-updated {
+      display: inline-block;
+      background: rgba(31, 124, 255, 0.15);
+      border: 1px solid rgba(112, 179, 255, 0.3);
+      padding: 0.6rem 1.5rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: var(--blue-accent);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    
+    .terms-header p {
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+    
+    .terms-section {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .terms-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient-4);
+      opacity: 0.3;
+      z-index: 1;
+    }
+    
+    .terms-section > * {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .terms-section:hover {
+      transform: translateY(-5px);
+      border-color: rgba(112, 179, 255, 0.3);
+      box-shadow: 0 16px 40px rgba(31, 124, 255, 0.2);
+    }
+    
+    .terms-section h3 {
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .terms-section h3 i {
+      color: var(--blue-accent);
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 10px rgba(112, 179, 255, 0.5));
+    }
+    
+    .terms-section p {
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+    
+    .terms-section ul {
+      padding-left: 2rem;
+      margin: 1.2rem 0;
+    }
+    
+    .terms-section li {
+      margin-bottom: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .terms-footer {
+      text-align: center;
+      margin: 4rem 0 2rem;
+      padding: 3rem 2rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .terms-footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient-4);
+      opacity: 0.3;
+      z-index: 1;
+    }
+    
+    .terms-footer > * {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .terms-footer p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+    
+    .back-btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--gradient-1);
+      color: var(--text-primary);
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 32px rgba(31, 124, 255, 0.4);
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .back-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left 0.7s;
+    }
+    
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(31, 124, 255, 0.5);
+      background: linear-gradient(135deg, #2a8cff 0%, #4a9bff 100%);
+      border-color: rgba(112, 179, 255, 0.5);
+    }
+    
+    .back-btn:hover::before {
+      left: 100%;
+    }
+    
+    .back-btn i {
+      margin-right: 0.5rem;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      background-image: 
+        linear-gradient(135deg, rgba(31, 124, 255, 0.06) 0%, transparent 50%);
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--glass-border);
+      margin-top: 4rem;
+    }
+    
+    .copyright {
+      text-align: center;
+      color: var(--text-muted);
+    }
+    
+    .copyright a {
+      color: var(--blue-accent);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .copyright a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(112, 179, 255, 0.5);
+    }
+    
+    .copyright a.active-link {
+      color: var(--text-primary);
+    }
+    
+    /* Responsive Design */
+    @media screen and (max-width: 1200px) {
+      header {
+        width: 90%;
+        max-width: 1200px;
+        min-width: 700px;
+        padding: 1rem 2.5rem;
+      }
+      
+      nav {
+        gap: 1.5rem;
+      }
+    }
+    
+    @media screen and (max-width: 992px) {
+      header {
+        width: 85%;
+        min-width: 600px;
+        padding: 1rem 2rem;
+      }
+      
+      nav {
+        gap: 1rem;
+      }
+      
+      nav a {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+      }
+    }
+    
+    @media screen and (max-width: 768px) {
+      header {
+        top: 15px;
+        min-width: 0;
+        width: 90%;
+        padding: 1rem 1.5rem;
+      }
+      
+      .logo i {
+        font-size: 1.4rem;
+      }
+      
+      header h1 {
+        font-size: 1.4rem;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 80%;
+        max-width: 300px;
+        background: var(--card-bg);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border-left: 1px solid var(--card-border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 6rem 2rem;
+        transition: right 0.3s ease;
+        border-radius: 0;
+        gap: 1rem;
+      }
+      
+      nav.active {
+        right: 0;
+      }
+      
+      nav a {
+        margin: 0;
+        font-size: 1.2rem;
+        width: 100%;
+      }
+      
+      .terms-container {
+        padding: 8rem 2rem 4rem;
+      }
+      
+      .terms-header h2 {
+        font-size: 2.2rem;
+      }
+      
+      .terms-section {
+        padding: 2rem;
+      }
+    }
+    
+    @media screen and (max-width: 480px) {
+      header {
+        width: 95%;
+        padding: 1rem;
+      }
+      
+      header h1 {
+        font-size: 1.2rem;
+      }
+      
+      .logo i {
+        font-size: 1.2rem;
+      }
+      
+      .terms-header h2 {
+        font-size: 1.8rem;
+      }
+      
+      .terms-section {
+        padding: 1.5rem;
+      }
+      
+      .terms-section h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="navbar">
+    <div class="logo">
+      <i class="fas fa-book-open"></i>
+      <h1>ResourceSmash</h1>
+    </div>
+    
+    <button class="mobile-menu-btn">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="AboutMe.html">About Me</a>
+    </nav>
+  </header>
+
+  <div class="terms-container">
+    <div class="terms-header">
+      <h2>Terms and Conditions</h2>
+      <div class="last-updated"><i class="fas fa-calendar-alt"></i> Last Updated: Oct 2, 2025</div>
+      <p>Please read these terms and conditions carefully before using ResourceSmash. By accessing or using our website, you agree to be bound by these terms.</p>
+    </div>
+    
+    <div class="terms-section">
+      <h3><i class="fas fa-check-circle"></i> Acceptance of Terms</h3>
+      <p>By accessing the ResourceSmash website, you agree to comply with the terms and conditions outlined on this page. These terms constitute a legally binding agreement between you and ResourceSmash.</p>
+      <p>Failure to comply with these terms may result in restricted access to our services as determined by the developer at their sole discretion.</p>
+    </div>
+    
+    <div class="terms-section">
+      <h3><i class="fas fa-user-shield"></i> User Responsibility</h3>
+      <p>The resources available on ResourceSmash are a mix of developer-generated and AI-generated content designed to assist in your educational journey. However, please note:</p>
+      <ul>
+        <li>The developer is not liable for any consequences, including academic performance, resulting from the use of these resources.</li>
+        <li>The materials provided are meant to be supplementary learning tools and not substitutes for regular coursework.</li>
+        <li>Users are responsible for verifying the accuracy and relevance of the content for their specific educational needs.</li>
+        <li>Any misuse of these resources for academic dishonesty goes against our intended purpose.</li>
+      </ul>
+    </div>
+    
+    <div class="terms-section">
+      <h3><i class="fas fa-lock"></i> Privacy Policy</h3>
+      <p>At ResourceSmash, I value your privacy and am committed to protecting it:</p>
+      <ul>
+        <li>All resources on our platform are free to use and download for educational purposes.</li>
+        <li>The developer is not involved in any buying, selling, or unauthorized distribution of these materials.</li>
+        <li>We do not collect personal information beyond what is necessary for the functioning of our service.</li>
+        <li>Any information collected through feedback forms is used solely for improving our platform and addressing user concerns.</li>
+      </ul>
+    </div>
+    
+    <div class="terms-section">
+      <h3><i class="fas fa-sync-alt"></i> Changes in Terms</h3>
+      <p>The terms and conditions presented on this page may be updated in the future to reflect changes in our practices or services. Users are advised to review these terms periodically to stay informed of any updates.</p>
+      <p>Continued use of ResourceSmash after any modifications to the terms constitutes your acceptance of the revised terms.</p>
+    </div>
+    
+    <div class="terms-section">
+      <h3><i class="fas fa-envelope"></i> Contact</h3>
+      <p>For any queries, concerns, or feedback regarding ResourceSmash or these terms and conditions, please use the feedback section on our website.</p>
+      <p>To ensure a response, please include your email address or contact number when submitting your inquiry.</p>
+    </div>
+    
+    <div class="terms-footer">
+      <p>Thank you for using ResourceSmash.</p>
+      <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="copyright">
+      <p>&copy; 2025 ResourceSmash | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html" class="active-link">Terms of Service</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu functionality
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      document.querySelector('nav').classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const nav = document.querySelector('nav');
+      const mobileBtn = document.querySelector('.mobile-menu-btn');
+      
+      if (nav.classList.contains('active') && 
+          !nav.contains(event.target) && 
+          !mobileBtn.contains(event.target)) {
+        nav.classList.remove('active');
+      }
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>

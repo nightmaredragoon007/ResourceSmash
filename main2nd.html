@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResourceSmash - Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #1c2128;
+      
+      /* Grey palette for boxes */
+      --box-bg: #1a1d23;
+      --box-border: rgba(255, 255, 255, 0.01);
+      --box-hover: #21252b;
+      --box-header-bg: #2a2e35;
+      --box-header-text: #e6edf3;
+      
+      --text-primary: #ffffff;
+      --text-secondary: #a5b4c7;
+      --text-muted: #8b9bb3;
+      
+      --blue-primary: #1f7cff;
+      --blue-secondary: #3b8bff;
+      --blue-accent: #70b3ff;
+      --blue-dark: #2563eb;
+      --gray-accent: #9bb0c7;
+      
+      --glass-bg: rgba(22, 27, 34, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --gradient-bg: linear-gradient(135deg, #1f7cff 0%, #3b8bff 100%);
+      --gradient-1: linear-gradient(135deg, #1f7cff 0%, #3b8bff 100%);
+      --shadow-primary: 0 16px 32px rgba(0, 0, 0, 0.4);
+      --shadow-secondary: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      background: var(--bg-primary);
+      background-image: 
+        radial-gradient(circle at 25% 25%, rgba(31, 124, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(59, 139, 255, 0.12) 0%, transparent 50%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Updated Navbar with Enhanced Styling */
+    header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      width: 95%;
+      max-width: 1400px;
+      min-width: 800px;
+      box-shadow: 0 8px 32px rgba(31, 124, 255, 0.15);
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(31, 124, 255, 0.08) 0%, 
+        rgba(59, 139, 255, 0.06) 50%, 
+        rgba(112, 179, 255, 0.08) 100%);
+      border-radius: 24px;
+      z-index: -1;
+    }
+    
+    .scrolled {
+      background: rgba(22, 27, 34, 0.95);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow: var(--shadow-secondary);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .logo i {
+      font-size: 1.6rem;
+      color: var(--blue-accent);
+      margin-right: 0.5rem;
+      text-shadow: 0 0 10px rgba(112, 179, 255, 0.5);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, var(--blue-accent) 0%, var(--gray-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+      text-shadow: 0 0 20px rgba(112, 179, 255, 0.3);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      z-index: 2;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+      background: rgba(112, 179, 255, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(112, 179, 255, 0.2);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-1);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px rgba(31, 124, 255, 0.6);
+    }
+
+    nav a:hover::after {
+      width: 80%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+    /* Dashboard */
+    .dashboard {
+      padding: 7rem 2rem 4rem;
+      min-height: 100vh;
+    }
+
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .dashboard-header {
+      margin-bottom: 3rem;
+    }
+
+    .dashboard-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--blue-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .dashboard-header p {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+    }
+
+    /* Layout Grid */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+    }
+
+    /* Box Styling */
+    .dashboard-box {
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .box-header {
+      background: var(--box-header-bg);
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--box-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .box-title {
+      color: var(--box-header-text);
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .box-title i {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* Main Subjects Box */
+    .main-subjects-box {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      max-height: 700px;
+    }
+
+    .subjects-container {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .subject-card {
+      background: rgba(30, 37, 46, 0.4);
+      border: 1px solid var(--box-border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .subject-card:hover {
+      background: rgba(30, 37, 46, 0.6);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .subject-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .subject-header h4 {
+      color: var(--text-primary);
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .subject-arrow {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: transform 0.3s ease;
+    }
+
+    .subject-card.expanded .subject-arrow {
+      transform: rotate(180deg);
+    }
+
+    .subject-dropdown {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: rgba(20, 25, 31, 0.6);
+      border-top: 1px solid var(--box-border);
+    }
+
+    .subject-card.expanded .subject-dropdown {
+      max-height: 200px;
+    }
+
+    .resource-options {
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .resource-option {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem;
+      background: rgba(30, 37, 46, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .resource-option:hover {
+      background: rgba(31, 124, 255, 0.15);
+      border-color: var(--blue-accent);
+      color: var(--text-primary);
+      transform: translateX(4px);
+    }
+
+    .resource-option i {
+      margin-right: 0.75rem;
+      color: var(--blue-accent);
+      font-size: 1rem;
+      width: 16px;
+    }
+
+    /* To-Do Box */
+    .todo-box {
+      grid-column: 2;
+      grid-row: 1;
+      max-height: 450px;
+    }
+
+    .todo-counter {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+    }
+
+    .todo-input-container {
+      padding: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--box-border);
+    }
+
+    .todo-list {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem;
+      background: rgba(30, 37, 46, 0.4);
+      border-radius: 8px;
+      border: 1px solid var(--box-border);
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+      gap: 0.75rem;
+    }
+
+    .todo-item:hover {
+      background: rgba(30, 37, 46, 0.6);
+    }
+
+    .todo-checkbox {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--blue-dark);
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .todo-checkbox.checked {
+      background: var(--blue-dark);
+      color: var(--text-primary);
+    }
+
+    .todo-text {
+      color: var(--text-secondary);
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .todo-text.completed {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .todo-remove {
+      background: none;
+      border: none;
+      color: #ff4757;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.25rem;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      opacity: 0;
+      flex-shrink: 0;
+    }
+
+    .todo-item:hover .todo-remove {
+      opacity: 1;
+    }
+
+    .todo-remove:hover {
+      background: rgba(255, 71, 87, 0.2);
+    }
+    /* Backlog Box */
+    .backlog-box {
+      grid-column: 2;
+      grid-row: 2;
+      max-height: 250px;
+    }
+
+    .search-container {
+      position: relative;
+    }
+
+    .search-input {
+      width: 200px;
+      padding: 0.5rem;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      background: rgba(30, 37, 46, 0.6);
+      border: 1px solid var(--box-border);
+      color: var(--text-primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue-accent);
+    }
+
+    .search-results {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 250px;
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      border-radius: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 100;
+      display: none;
+      margin-top: 0.5rem;
+    }
+
+    .search-results.show {
+      display: block;
+    }
+
+    .search-result-item {
+      padding: 0.75rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .search-result-item:hover {
+      background: rgba(31, 124, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .add-to-backlog {
+      background: var(--gradient-bg);
+      border: none;
+      color: var(--text-primary);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .add-to-backlog:hover {
+      transform: scale(1.1);
+    }
+
+    .backlog-container {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .backlog-subject {
+      background: rgba(30, 37, 46, 0.4);
+      border: 1px solid var(--box-border);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .backlog-subject:hover {
+      background: rgba(30, 37, 46, 0.6);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .backlog-subject-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem;
+    }
+
+    .backlog-subject-name {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .backlog-arrow {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      transition: transform 0.3s ease;
+      margin: 0 0.5rem;
+    }
+
+    .backlog-subject.expanded .backlog-arrow {
+      transform: rotate(180deg);
+    }
+
+    .backlog-dropdown {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: rgba(20, 25, 31, 0.6);
+      border-top: 1px solid var(--box-border);
+    }
+
+    .backlog-subject.expanded .backlog-dropdown {
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .remove-backlog {
+      background: none;
+      border: none;
+      color: #ff4757;
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 0.2rem;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .remove-backlog:hover {
+      background: rgba(255, 71, 87, 0.2);
+    }
+
+    /* Form Controls */
+    .form-control {
+      width: 100%;
+      padding: 0.75rem;
+      background: rgba(30, 37, 46, 0.6);
+      border: 1px solid var(--box-border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue-accent);
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--gradient-bg);
+      color: var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(31, 124, 255, 0.3);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(30, 37, 46, 0.3);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 1200px) {
+      header {
+        width: 90%;
+        max-width: 1200px;
+        min-width: 700px;
+        padding: 1rem 2.5rem;
+      }
+      
+      nav {
+        gap: 1.5rem;
+      }
+      
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+      }
+
+      .main-subjects-box {
+        grid-column: 1;
+        grid-row: 1;
+        max-height: 500px;
+      }
+
+      .todo-box {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .backlog-box {
+        grid-column: 1;
+        grid-row: 3;
+      }
+    }
+
+    @media screen and (max-width: 992px) {
+      header {
+        width: 85%;
+        min-width: 600px;
+        padding: 1rem 2rem;
+      }
+      
+      nav {
+        gap: 1rem;
+      }
+      
+      nav a {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      header {
+        top: 15px;
+        min-width: 0;
+        width: 90%;
+        padding: 1rem 1.5rem;
+      }
+      
+      .logo i {
+        font-size: 1.4rem;
+      }
+      
+      header h1 {
+        font-size: 1.4rem;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 80%;
+        max-width: 300px;
+        background: rgba(30, 37, 46, 0.95);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border-left: 1px solid var(--glass-border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 6rem 2rem;
+        transition: right 0.3s ease;
+        border-radius: 0;
+        gap: 1rem;
+      }
+      
+      nav.active {
+        right: 0;
+      }
+      
+      nav a {
+        margin: 0;
+        font-size: 1.2rem;
+        width: 100%;
+      }
+
+      .dashboard {
+        padding: 8rem 1rem 4rem;
+      }
+
+      .dashboard-header h2 {
+        font-size: 2rem;
+      }
+
+      .search-input {
+        width: 150px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      header {
+        width: 95%;
+        padding: 1rem;
+      }
+      
+      header h1 {
+        font-size: 1.2rem;
+      }
+      
+      .logo i {
+        font-size: 1.2rem;
+      }
+    }
+    
+    @media screen and (max-width: 360px) {
+      header {
+        padding: 0.8rem;
+      }
+      
+      header h1 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header id="navbar">
+    <div class="logo">
+      <i class="fas fa-book-open"></i>
+      <h1>ResourceSmash</h1>
+    </div>
+    
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="Main2ND.html">Dashboard</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="AboutMe.html">About Me</a>
+    </nav>
+  </header>
+
+  <!-- Dashboard -->
+  <section class="dashboard">
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <h2 id="personalizedGreeting">Hi there!</h2>
+        <p>Which subject you wanna dive into</p>
+      </div>
+      
+      <div class="dashboard-layout">
+        <!-- Main Subjects Box -->
+        <div class="dashboard-box main-subjects-box">
+          <div class="box-header">
+            <h3 class="box-title">
+              <i class="fas fa-book-open"></i>
+              Main Subjects
+            </h3>
+          </div>
+          <div class="subjects-container" id="subjectsContainer"></div>
+        </div>
+
+        <!-- To-Do Box -->
+        <div class="dashboard-box todo-box">
+          <div class="box-header">
+            <h3 class="box-title">
+              <i class="fas fa-tasks"></i>
+              To-Do List
+            </h3>
+            <span class="todo-counter" id="todoCounter">0/0 completed</span>
+          </div>
+          <div class="todo-input-container">
+            <input type="text" id="todoInput" placeholder="Add a new task..." class="form-control">
+            <button id="addTodoBtn" class="btn btn-primary btn-sm">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="todo-list" id="todoList"></div>
+        </div>
+
+        <!-- Backlog Box -->
+        <div class="dashboard-box backlog-box">
+          <div class="box-header">
+            <h3 class="box-title">
+              <i class="fas fa-archive"></i>
+              Backlog
+            </h3>
+            <div class="search-container">
+              <input type="text" id="backlogSearch" placeholder="Search subjects..." class="form-control search-input">
+              <div class="search-results" id="searchResults"></div>
+            </div>
+          </div>
+          <div class="backlog-container" id="backlogContainer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    // Mobile menu functionality
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mainNav = document.getElementById('mainNav');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+      mainNav.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      if (mainNav.classList.contains('active') && 
+          !mainNav.contains(event.target) && 
+          !mobileMenuBtn.contains(event.target)) {
+        mainNav.classList.remove('active');
+      }
+    });
+    
+    // Close mobile menu when clicking on a nav link
+    const navLinks = mainNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        mainNav.classList.remove('active');
+      });
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+    // Data
+    const mainSubjects = [
+      {
+        name: "Chemistry",
+        icon: "fa-flask",
+        resources: ["Syllabus & Notes", "PYQs", "Experiment & Assignment"]
+      },
+      {
+        name: "mathematics - 2", 
+        icon: "fa-calculator",
+        resources: ["Syllabus & Notes", "PYQs", "Experiment & Assignment"]
+      },
+      {
+        name: "Workshop Technology",
+        icon: "fa-tools", 
+        resources: ["Syllabus & Notes", "PYQs", "Experiment & Assignment"]
+      },
+      {
+        name: "Problem solving by Programming",
+        icon: "fa-code",
+        resources: ["Syllabus & Notes", "PYQs", "Experiment & Assignment"]  
+      },
+    ];
+
+    const allSubjects = [
+      "Mathematics - 1", "Mathematics - 2", "Mathematics - 3", "Semiconductor Physics", "Basic Electrical Engineering",  "Chemistry", 
+      "Problem solving by Programming", "Data Structures and Algorithm", "Workshop Technology", "English", "Database Management System",
+      "Economics for Engineers", "Digital Electronics", "Python Programming"
+    ];
+
+    // State
+    let appData = {
+      todoItems: [],
+      backlogSubjects: []
+    };
+
+    // DOM Elements
+    const elements = {
+      subjectsContainer: document.getElementById('subjectsContainer'),
+      todoInput: document.getElementById('todoInput'),
+      addTodoBtn: document.getElementById('addTodoBtn'),
+      todoList: document.getElementById('todoList'),
+      todoCounter: document.getElementById('todoCounter'),
+      backlogSearch: document.getElementById('backlogSearch'),
+      searchResults: document.getElementById('searchResults'),
+      backlogContainer: document.getElementById('backlogContainer'),
+      personalizedGreeting: document.getElementById('personalizedGreeting')
+    };
+
+    // Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  // Load username from localStorage and update greeting
+  const username = localStorage.getItem('username');
+  if (username) {
+    document.getElementById('personalizedGreeting').textContent = `Hi ${username}!`;
+  }
+  
+  // Load saved data from localStorage
+  const savedTodos = localStorage.getItem('todoItems_sem2');
+  const savedBacklog = localStorage.getItem('backlogSubjects_sem2');
+  
+  if (savedTodos) {
+    appData.todoItems = JSON.parse(savedTodos);
+  }
+  
+  if (savedBacklog) {
+    appData.backlogSubjects = JSON.parse(savedBacklog);
+  }
+  
+  renderSubjects();
+  renderTodoList();
+  renderBacklogItems();
+  initializeEventListeners();
+});
+
+    // Event Listeners
+    function initializeEventListeners() {
+      elements.addTodoBtn.addEventListener('click', addTodoItem);
+      elements.todoInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') addTodoItem();
+      });
+
+      elements.backlogSearch.addEventListener('input', handleBacklogSearch);
+      elements.backlogSearch.addEventListener('focus', handleBacklogSearch);
+
+      document.addEventListener('click', function(event) {
+        if (!elements.backlogSearch.contains(event.target) && 
+            !elements.searchResults.contains(event.target)) {
+          elements.searchResults.classList.remove('show');
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          elements.searchResults.classList.remove('show');
+          document.querySelectorAll('.subject-card').forEach(card => {
+            card.classList.remove('expanded');
+          });
+          document.querySelectorAll('.backlog-subject').forEach(subject => {
+            subject.classList.remove('expanded');
+          });
+        }
+      });
+    }
+
+    // Render Main Subjects
+    function renderSubjects() {
+      elements.subjectsContainer.innerHTML = '';
+      
+      mainSubjects.forEach((subject, index) => {
+        const subjectCard = document.createElement('div');
+        subjectCard.className = 'subject-card';
+        
+        subjectCard.innerHTML = `
+          <div class="subject-header">
+            <h4><i class="fas ${subject.icon}"></i> ${subject.name}</h4>
+            <i class="fas fa-chevron-down subject-arrow"></i>
+          </div>
+          <div class="subject-dropdown">
+            <div class="resource-options">
+              ${subject.resources.map(resource => `
+                <div class="resource-option" data-subject="${subject.name}" data-resource="${resource}">
+                  <i class="fas ${getResourceIcon(resource)}"></i>
+                  <span>${resource}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        
+        const subjectHeader = subjectCard.querySelector('.subject-header');
+        subjectHeader.addEventListener('click', () => {
+          toggleAccordion(subjectCard);
+        });
+        
+        const resourceOptions = subjectCard.querySelectorAll('.resource-option');
+        resourceOptions.forEach(option => {
+          option.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const subjectName = option.getAttribute('data-subject');
+            const resourceType = option.getAttribute('data-resource');
+            const url = generateDriveUrl(subjectName, resourceType);
+            window.open(url, '_blank');
+          });
+        });
+        
+        elements.subjectsContainer.appendChild(subjectCard);
+      });
+    }
+
+    function toggleAccordion(card) {
+      const isExpanded = card.classList.contains('expanded');
+      document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('expanded'));
+      if (!isExpanded) card.classList.add('expanded');
+    }
+
+    function getResourceIcon(resource) {
+      const resourceLower = resource.toLowerCase();
+      if (resourceLower.includes('note')) return 'fa-file-alt';
+      if (resourceLower.includes('pyq')) return 'fa-question-circle';
+      if (resourceLower.includes('assignment') || resourceLower.includes('experiment')) return 'fa-tasks';
+      return 'fa-file';
+    }
+
+    // Drive folder mapping for Semester 2
+const driveLinks = {
+  "Chemistry": {
+    "Syllabus & Notes": "1S3kvvhU4nhaqgnGm_h4KZNaOLfop4n8I",
+    "PYQs": "1aj_YaKivxy0bjo1VpNmAAFkCym3uMWIX",
+    "Experiment & Assignment": "1esxVUYnaWkguEdAbEJs1K1uptf6HM6Vq"
+  },
+  "mathematics - 2": {
+    "Syllabus & Notes": "1RJW2TMvHW2EsUQKVEIs5R_O1k85nS4iG",
+    "PYQs": "1C9PfhsZuzn4gV0jU4gug40fKiUolvOab",
+    "Experiment & Assignment": "1QjGVSRauqVpc_5gtM8iwNmTsufzXCPsy"
+  },
+  "Workshop Technology": {
+    "Syllabus & Notes": "1BMwyDtB2nnS3w5zKJ1NiflwIwNLnvyTo",
+    "PYQs": "1njKuBeTIsiHi9B0-tYzW3N0zheVXdRPr",
+    "Experiment & Assignment": "1EELSsiB-pAh0TEk3-l_5ud9aZdIZisZ3"
+  },
+  "Problem solving by Programming": {
+    "Syllabus & Notes": "1Fd6ISKKtWjsds-p_vng1KQSJWF9mOXJu",
+    "PYQs": "1jzux_i43wdtq8HtmkhyOv8xkj1jvaZb1",
+    "Experiment & Assignment": "1RXBf6IAIkq3sl5d2WeVo5pgGGgGdwAVR"
+  },
+  "Python Programming": {
+    "Syllabus & Notes": "1KbIIrP-n28Zh2DVErGz43voXemYrQZbX",
+    "PYQs": "11q5kv3qexcY7NEJ0MHigUnV3YAsxpT6O",
+    "Experiment & Assignment": "1jAuSgnvt3ceaWs7P4cOhaVfQQS-Mjtd5"
+  },
+  "Digital Electronics": {
+    "Syllabus & Notes": "1fJLzWq3D1iVL1kI_REORnnYbLV39Br_a",
+    "PYQs": "1tabPgHTXaZFGKIHZ5N3BdOXLHUHsMSYq",
+    "Experiment & Assignment": "13GDpuz-H9bPdpicpOLE05TCJEpKFYsSo"
+  },
+  "Economics for Engineers": {
+    "Syllabus & Notes": "15qPTFCh3PnMrcb_W_cVE0zkQPALqIpjG",
+    "PYQs": "1U7_3Z7RkNuWfNhx2TuvdlQRACiwBmYFA",
+    "Experiment & Assignment": "1wUCLFsabW2gxhlNF6d0bWVNXTTi2-VjM"
+  },
+  "Data Structure and Algorithms": {
+    "Syllabus & Notes": "1PSwm-7DYVv4XXflul4eqiSYE4eqRR8vv",
+    "PYQs": "1k8L64klii1_VlicV6cMu8LJsTwaANwBx",
+    "Experiment & Assignment": "1xzIaTjtlhNKglXwP-OrjlVD_-o0wHB8U"
+  },
+  "Database Management System": {
+    "Syllabus & Notes": "1Po9_tqAm6KO3a_zaCv8sqx_iU-k87CzC",
+    "PYQs": "1Lc8IaiEyH7V2V34_FFi6Do9oKzAFnNVy",
+    "Experiment & Assignment": "1frCf7LkbvkvS3DHCCoG54c6wHAyUTyIN"
+  },
+  "Mathematics 3": {
+    "Syllabus & Notes": "1DUj_8sdplocIwlORd58BE-CAsIRdqqy2",
+    "PYQs": "1EhO3LQIOnIpGJZEC-JIAyQxsJQWJAQXf",
+    "Experiment & Assignment": "1DdX0Q_t7er0dx6rvtCPiglay1l05JCg3"
+  },
+  "Basic Electrical Engineering": {
+    "Syllabus & Notes": "1iA7Eri2-QtXBZt32r2VxnZAEpDEuUQss",
+    "PYQs": "1IHtGDfwBkdZ7b4V5iFuH6OZUWw_3fuYP",
+    "Experiment & Assignment": "18fwSWPi98frARRgF6uYLOVTSI9XNvbod"
+  },
+  "English": {
+    "Syllabus & Notes": "1bU8M9yfI4R0sGLB7C5muIQlxj37B-pHO",
+    "PYQs": "1gOpyNqanvA8w8dHmgZ3UNDbp_Wn9nNSj",
+    "Experiment & Assignment": "1xg4m4gCZ53mh-7TEYCWyoxK6Do1XIMmP"
+  },
+  "Semiconductor Physics": {
+    "Syllabus & Notes": "12FT6UgZyvxXquLsSJXCIa3-09_857Wzc",
+    "PYQs": "16baTSfVeX-xAKxJjfs2ue5XEzkD7cFY8",
+    "Experiment & Assignment": "1Ks2iUnV1f0vuNlY3MfESdcGUfqqkWowK"
+  },
+  "Mathematics 1": {
+    "Syllabus & Notes": "1BiCvL6njJQ_98-5S3BLxiVmfExtvnjGo",
+    "PYQs": "1palY0S3IAR9Od5XSnMOO1KEfv-ahxyly",
+    "Experiment & Assignment": "1oa_0veei4T1rQLfI6Ee88g1wLY2kvFpa"
+  }
+};
+
+function generateDriveUrl(subject, resourceType) {
+  const folderId = driveLinks[subject]?.[resourceType];
+  if (folderId) {
+    return `https://drive.google.com/drive/folders/${folderId}`;
+  }
+  return '#'; // Fallback if link not found
+}
+
+    // To-Do Functions
+    function addTodoItem() {
+      const todoText = elements.todoInput.value.trim();
+      if (todoText) {
+        appData.todoItems.push({
+          text: todoText,
+          completed: false,
+          id: Date.now()
+        });
+        renderTodoList();
+        elements.todoInput.value = '';
+      }
+    }
+
+    function toggleTodoItem(id) {
+      const todoItem = appData.todoItems.find(item => item.id === id);
+      if (todoItem) {
+        todoItem.completed = !todoItem.completed;
+        renderTodoList();
+      }
+    }
+
+    function removeTodoItem(id) {
+      appData.todoItems = appData.todoItems.filter(item => item.id !== id);
+      renderTodoList();
+    }
+
+    function renderTodoList() {
+      elements.todoList.innerHTML = '';
+      
+      const completedCount = appData.todoItems.filter(item => item.completed).length;
+      const totalCount = appData.todoItems.length;
+      elements.todoCounter.textContent = `${completedCount}/${totalCount} completed`;
+      
+      if (appData.todoItems.length === 0) {
+        elements.todoList.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 2rem 1rem;">No tasks yet. Add one above!</p>';
+        return;
+      }
+      
+      appData.todoItems.forEach((item) => {
+        const todoItem = document.createElement('div');
+        todoItem.className = 'todo-item';
+        todoItem.innerHTML = `
+          <div class="todo-checkbox ${item.completed ? 'checked' : ''}" onclick="toggleTodoItem(${item.id})">
+            ${item.completed ? '<i class="fas fa-check"></i>' : ''}
+          </div>
+          <span class="todo-text ${item.completed ? 'completed' : ''}">${item.text}</span>
+          <button class="todo-remove" onclick="removeTodoItem(${item.id})">
+            <i class="fas fa-times"></i>
+          </button>
+        `;
+        elements.todoList.appendChild(todoItem);
+      });
+
+    // Save to localStorage
+    localStorage.setItem('todoItems_sem2', JSON.stringify(appData.todoItems));
+    }
+
+    // Backlog Functions
+    function handleBacklogSearch() {
+      const searchTerm = elements.backlogSearch.value.toLowerCase().trim();
+      
+      if (searchTerm.length === 0) {
+        elements.searchResults.classList.remove('show');
+        return;
+      }
+      
+      const filteredSubjects = allSubjects.filter(subject => 
+        subject.toLowerCase().includes(searchTerm) && 
+        !appData.backlogSubjects.includes(subject)
+      );
+      
+      if (filteredSubjects.length > 0) {
+        elements.searchResults.innerHTML = '';
+        filteredSubjects.forEach(subject => {
+          const resultItem = document.createElement('div');
+          resultItem.className = 'search-result-item';
+          resultItem.innerHTML = `
+            <span>${subject}</span>
+            <button class="add-to-backlog" onclick="addToBacklog('${subject}')">
+              <i class="fas fa-plus"></i>
+            </button>
+          `;
+          elements.searchResults.appendChild(resultItem);
+        });
+        elements.searchResults.classList.add('show');
+      } else {
+        elements.searchResults.innerHTML = '<div class="search-result-item">No matching subjects found</div>';
+        elements.searchResults.classList.add('show');
+      }
+    }
+
+    function addToBacklog(subject) {
+      if (!appData.backlogSubjects.includes(subject)) {
+        appData.backlogSubjects.push(subject);
+        renderBacklogItems();
+        elements.backlogSearch.value = '';
+        elements.searchResults.classList.remove('show');
+      }
+    }
+
+    function removeFromBacklog(subject) {
+      const index = appData.backlogSubjects.indexOf(subject);
+      if (index > -1) {
+        appData.backlogSubjects.splice(index, 1);
+        renderBacklogItems();
+      }
+    }
+    function renderBacklogItems() {
+      elements.backlogContainer.innerHTML = '';
+      
+      if (appData.backlogSubjects.length === 0) {
+        elements.backlogContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 2rem 1rem;">No backlog subjects yet. Search and add some above!</p>';
+        return;
+      }
+      
+      appData.backlogSubjects.forEach(subject => {
+        const backlogSubject = document.createElement('div');
+        backlogSubject.className = 'backlog-subject';
+        backlogSubject.innerHTML = `
+          <div class="backlog-subject-header">
+            <span class="backlog-subject-name">
+              <i class="fas fa-book"></i>
+              ${subject}
+            </span>
+            <i class="fas fa-chevron-down backlog-arrow"></i>
+            <button class="remove-backlog" onclick="event.stopPropagation(); removeFromBacklog('${subject}')">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="backlog-dropdown">
+          <div class="resource-options">
+            <div class="resource-option" onclick="openBacklogResource('${subject}', 'Syllabus & Notes')">
+              <i class="fas fa-file-alt"></i>
+              <span>Notes</span>
+            </div>
+            <div class="resource-option" onclick="openBacklogResource('${subject}', 'PYQs')">
+              <i class="fas fa-question-circle"></i>
+              <span>PYQs</span>
+            </div>
+            <div class="resource-option" onclick="openBacklogResource('${subject}', 'Experiment & Assignment')">
+              <i class="fas fa-tasks"></i>
+              <span>Assignment</span>
+            </div>
+          </div>
+        `;
+        
+        const backlogHeader = backlogSubject.querySelector('.backlog-subject-header');
+        backlogHeader.addEventListener('click', () => {
+          toggleBacklogAccordion(backlogSubject);
+        });
+        
+        elements.backlogContainer.appendChild(backlogSubject);
+      });
+
+    // Save to localStorage
+    localStorage.setItem('backlogSubjects_sem2', JSON.stringify(appData.backlogSubjects));
+    }
+
+    function toggleBacklogAccordion(subject) {
+      const isExpanded = subject.classList.contains('expanded');
+      document.querySelectorAll('.backlog-subject').forEach(s => s.classList.remove('expanded'));
+      if (!isExpanded) subject.classList.add('expanded');
+    }
+
+    // Global functions
+    window.toggleTodoItem = toggleTodoItem;
+    window.removeTodoItem = removeTodoItem;
+    window.addToBacklog = addToBacklog;
+    window.removeFromBacklog = removeFromBacklog;
+
+    function openBacklogResource(subject, resourceType) {
+      const url = generateDriveUrl(subject, resourceType);
+      window.open(url, '_blank');
+    }
+    window.openBacklogResource = openBacklogResource;
+  </script>
+</body>
+</html>
